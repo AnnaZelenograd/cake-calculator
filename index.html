@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Калькулятор торта — Вкусные мгновения</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <header class="page-header">
+    <nav class="top-nav">
+      <a href="#order" class="nav-item">
+        <span class="nav-title">Расчет</span>
+        <span class="nav-desc">Калькулятор и цены</span>
+      </a>
+      <a href="#cakes" class="nav-item">
+        <span class="nav-title">Торты</span>
+        <span class="nav-desc">Наши вкусы и декор</span>
+      </a>
+      <a href="#about" class="nav-item">
+        <span class="nav-title">О нас</span>
+        <span class="nav-desc">История кондитерской</span>
+      </a>
+      <a href="#contacts" class="nav-item">
+        <span class="nav-title">Контакты</span>
+        <span class="nav-desc">Тверская, Москва</span>
+      </a>
+      <a href="admin.html" class="nav-item">
+        <span class="nav-title">Панель кондитера</span>
+        <span class="nav-desc">Настройка цен и списков</span>
+      </a>
+    </nav>
+
+    <div class="logo">
+      <span class="logo-mark">ВМ</span>
+      <span class="logo-text serif">Вкусные мгновения</span>
+    </div>
+
+    <h1 class="serif">Торт, который выбираете вы</h1>
+    <p class="tagline">Думаете, полезный торт не может быть вкусным? Мы доказали обратное.</p>
+  </header>
+
+  <main class="layout">
+    <section class="card" id="order" aria-labelledby="calc-title">
+      <h2 id="calc-title" class="serif">Соберите торт</h2>
+
+      <div class="field">
+        <label for="weight">Вес торта (кг) <span class="req">*</span></label>
+        <select id="weight" name="weight"></select>
+        <p class="hint" id="weightHint">Выберите вес.</p>
+        <p class="error" id="weightError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="filling">Начинка <span class="req">*</span></label>
+        <select id="filling" name="filling"></select>
+        <p class="hint" id="fillingHint">Выберите начинку.</p>
+        <p class="error" id="fillingError" role="alert"></p>
+      </div>
+
+      <fieldset class="field">
+        <legend>Декор (необязательно)</legend>
+        <div class="decor-list" id="decorList"></div>
+        <p class="hint" id="decorHint">Можно выбрать несколько вариантов.</p>
+      </fieldset>
+
+      <div class="field">
+        <label for="date">Дата выдачи <span class="req">*</span></label>
+        <input id="date" name="date" type="date" />
+        <p class="hint" id="dateHint">Дата выдачи не раньше чем через 2 дня от сегодня.</p>
+        <p class="error" id="dateError" role="alert"></p>
+      </div>
+
+      <div class="field">
+        <label for="wishes">Пожелания (необязательно)</label>
+        <textarea id="wishes" name="wishes" rows="3" placeholder="Например: без орехов, повод, предпочтения по вкусу"></textarea>
+      </div>
+
+      <p class="error" id="inscriptionError" role="alert"></p>
+
+      <div class="field">
+        <label for="contact">Контакт (необязательно)</label>
+        <input id="contact" name="contact" type="text" placeholder="Имя и телефон или мессенджер" />
+      </div>
+    </section>
+
+    <aside class="card summary-card" aria-labelledby="summary-title">
+      <h2 id="summary-title" class="serif">Итог</h2>
+      <div class="summary" id="summaryBlock">
+        <p class="muted" style="justify-content:flex-start; gap:0;">Заполните обязательные поля, чтобы увидеть расчёт.</p>
+      </div>
+
+      <button class="btn primary" id="generateBtn" type="button" disabled>Сформировать заказ</button>
+    </aside>
+  </main>
+
+  <section class="card order-card" id="orderCardSection" aria-labelledby="order-title">
+    <h2 id="order-title" class="serif">Карточка заказа</h2>
+    <p class="muted" id="orderEmptyText">После нажатия «Сформировать заказ» здесь появится текст для копирования в мессенджер.</p>
+
+    <div class="order-output" id="orderOutput" hidden>
+      <pre class="order-text" id="orderText"></pre>
+      <button class="btn secondary" id="copyBtn" type="button">Скопировать</button>
+      <p class="copy-feedback" id="copyFeedback" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="card" id="cakes" style="margin-top: 32px;">
+    <h2 class="serif">Торты</h2>
+    <p class="muted" style="margin-bottom: 16px;">Выберите начинку и декор в калькулятор выше — мы соберём торт под ваш вкус с минимальным содержанием сахара.</p>
+    <div class="field">
+      <label>Доступные начинки</label>
+      <ul class="cakes-list" id="cakesList"></ul>
+    </div>
+  </section>
+
+  <section class="card" id="about" style="margin-top: 32px;">
+    <h2 class="serif">О нас</h2>
+    <p class="muted">Кондитерская «Вкусные мгновения» открылась на Тверской в центре Москвы в 2019 году. За 7 лет мы прошли путь от маленькой лаборатории до любимой кондитерской района, не изменив главному принципу: торт должен радовать вкусом и не вредить здоровью.</p>
+    <p class="muted">Мы создаём торты с минимальным содержанием сахара и добавляем растительный протеин — чтобы вкус оставался насыщенным, а забота о здоровье — настоящей.</p>
+  </section>
+
+  <section class="card" id="contacts" style="margin-top: 32px;">
+    <h2 class="serif">Контакты</h2>
+    <p class="muted">Москва, Тверская<br>Заказы через калькулятор выше — отправьте карточку в мессенджер кондитеру.</p>
+  </section>
+
+  <footer class="page-footer">
+    <p class="footer-tagline">Для тех, кто любит сладкое, но заботится о здоровье</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
